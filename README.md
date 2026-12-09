@@ -124,6 +124,44 @@ Access](#integration-surfaces--client-access) section covers all three access
 methods.
 
 
+## Access & Security
+
+Axiolex separates **client access to the Axiolex service** from **Axiolex
+access to downstream providers**. Provider credentials stay server-side; the
+inbound side is controlled by `AXIOLEX_AUTH_MODE`:
+
+| `AXIOLEX_AUTH_MODE` | Where the server may bind | Client access | Intended use |
+|---|---|---|---|
+| `off` (default) | Loopback only — enforced at startup | No client authentication | Local development |
+| `static` | Any interface | One shared bearer token | LAN demos, service-to-service |
+| `external` | Behind a declared trusted gateway | Delegated to the gateway | Enterprise deployment |
+
+The server **fails closed at startup**: `off` with a non-loopback bind, or
+`static` with a missing or weak `AXIOLEX_API_BEARER_TOKEN`, refuses to start.
+Exposing Axiolex on a network therefore requires choosing `static` or
+`external`.
+
+In `static` mode the operator sets one shared token in `.env`
+(`AXIOLEX_API_BEARER_TOKEN`), and each access surface presents it differently:
+
+- **Browser** — paste the token once at `/login`; the server returns an
+  HttpOnly session cookie (with a CSRF token for state-changing requests).
+  Unauthenticated browser navigations redirect to `/login`, while API and MCP
+  clients keep a `401` + `WWW-Authenticate: Bearer` response.
+- **MCP agents** (`npx @axiolex/mcp-gateway`, Claude, Cursor, Codex) — set
+  `AXIOLEX_BEARER_TOKEN` in the client's `env` block; the gateway forwards it
+  as an `Authorization: Bearer` header per request.
+- **REST API / Python SDK** — send `Authorization: Bearer <token>` directly,
+  or pass `bearer_token=` to `AxiolexClient`.
+
+Sessions are held in memory with a configurable lifetime and are cleared on
+server restart; failed sign-ins are rate-limited per client. The token is
+validated for strength at startup and never exposed to application handlers.
+
+See [SECURITY.md](SECURITY.md) for enterprise gateway guidance, token
+handling, and the full inbound-security model.
+
+
 ## Axiolex Tool Catalog
 
 Axiolex organizes tools, MCP services, A2A endpoints, and internal services by business domain so discovery can be scoped to the parts of the enterprise relevant to a user query or application request.
