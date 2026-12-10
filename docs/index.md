@@ -379,9 +379,29 @@ The provider-auth layer can add new authentication methods without changing Axio
 
 ### Client Access Boundary
 
-At the time of writing, **client authentication is expected at the enterprise deployment boundary** through a reverse proxy, API gateway, service mesh, or similar control using OAuth/OIDC, mTLS, API keys, or equivalent mechanisms.
+Inbound client access is controlled by `AXIOLEX_AUTH_MODE`:
 
-The current Axiolex release does not enforce client authentication directly.
+| `AXIOLEX_AUTH_MODE` | Where the server may bind | Client access | Intended use |
+|---|---|---|---|
+| `off` (default) | Loopback only — enforced at startup | No client authentication | Local development |
+| `static` | Any interface | One shared bearer token (`AXIOLEX_API_BEARER_TOKEN`) | LAN demos, service-to-service |
+| `external` | Behind a declared trusted gateway | Delegated to an identity-aware reverse proxy or API gateway (OAuth/OIDC, mTLS, API keys) | Enterprise deployment |
+
+The server **fails closed at startup**: `off` with a non-loopback bind, or
+`static` with a missing or weak token, refuses to start — exposing Axiolex on
+a network requires `static` or `external`.
+
+In `static` mode, browser operators sign in once at `/login` with the shared
+token (HttpOnly session cookie plus a CSRF token for state-changing
+requests); REST, MCP, and SDK clients send `Authorization: Bearer <token>`
+directly. Sessions are held in memory with a configurable lifetime and are
+cleared on restart; failed sign-ins are rate-limited per client.
+
+For enterprise deployments, prefer `external` mode with a gateway that
+authenticates users with the organization's identity provider and is the only
+network path to Axiolex. See
+[SECURITY.md](https://github.com/vrraj/axiolex/blob/main/SECURITY.md) for the
+full inbound-security model.
 
 ### Identity Model
 
@@ -389,7 +409,7 @@ The current Axiolex release does not enforce client authentication directly.
 |---|---|---|
 | Provider credentials | Centralized service account per provider | Per-user credential mapping or delegated OAuth |
 | Client configuration | Axiolex server connection only | Axiolex server connection only |
-| User authentication | Enterprise deployment boundary | Enterprise deployment boundary or Axiolex middleware |
+| User authentication | Shared bearer token (`static`) or enterprise gateway (`external`) | Per-user identity or delegated OAuth |
 | Downstream audit identity | Shared service account | Individual user identity |
 
 ### Management & Control Plane
