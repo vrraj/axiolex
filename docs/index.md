@@ -426,6 +426,20 @@ The Axiolex Web UI provides:
 
 ---
 
+## Enterprise Hardening & Extensions
+
+Axiolex combines a fail-closed startup security model with a modular architecture that accommodates organization-specific security, governance, and operational requirements. Depending on the deployment environment, organizations may consider:
+
+- **Gateway & Network Security** — Integration with existing API gateways, reverse proxies, SSO/OIDC, and network security policies using `external` authentication mode.
+- **State & Runtime Protection** — Alignment with organizational standards for Redis access, service isolation, and credential management.
+- **Policy-Based Authorization** — Extension of namespace-based scoping to support role-based access and organizational governance policies.
+- **Delegated Identity** — Extension of provider authentication to accommodate per-user credentials and delegated OAuth.
+- **Audit & Observability** — Integration with enterprise logging, monitoring, and audit infrastructure.
+
+These considerations are deployment-specific and can be addressed through existing infrastructure or extensions to Axiolex's modular architecture.
+
+---
+
 ## Deployment & Interfaces
 
 Axiolex runs as a shared **FastAPI service** with **Redis-backed catalog state** and exposes the same discovery and execution backend through MCP, REST, and the Python SDK.
