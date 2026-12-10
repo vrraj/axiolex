@@ -370,10 +370,10 @@ Axiolex keeps downstream provider credentials server-side.
 
 | Auth Type | MCP HTTP | MCP stdio | A2A |
 |---|---:|---:|---:|
-| **API Key** | ✅ URL query | ✅ Environment variable | ✅ URL query |
-| **Bearer Token** | ✅ `Authorization: Bearer` | ✅ Environment variable | ✅ `Authorization: Bearer` |
-| **Basic Auth** | — | ✅ Username + token via environment | — |
-| **None** | ✅ | ✅ | ✅ |
+| **API Key** | URL query | Environment variable | URL query |
+| **Bearer Token** | `Authorization: Bearer` | Environment variable | `Authorization: Bearer` |
+| **Basic Auth** | — | Username + token via environment | — |
+| **None** | Supported | Supported | Supported |
 
 *— indicates an unsupported authentication method.*
 
