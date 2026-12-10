@@ -890,10 +890,10 @@ The following authentication methods are currently supported and applied based o
 
 | Auth Type | MCP HTTP | MCP stdio | A2A |
 | --- | --- | --- | --- |
-| **API Key** | ✅ Appends to URL query | ✅ Passed as env var | ✅ Appends to URL query |
-| **Bearer Token** | ✅ `Authorization: Bearer` header | ✅ Passed as env var | ✅ `Authorization: Bearer` header |
-| **Basic Auth** | — | ✅ Username + token as env vars | — |
-| **None** | ✅ | ✅ | ✅ |
+| **API Key** | Appends to URL query | Passed as env var | Appends to URL query |
+| **Bearer Token** | `Authorization: Bearer` header | Passed as env var | `Authorization: Bearer` header |
+| **Basic Auth** | — | Username + token as env vars | — |
+| **None** | Supported | Supported | Supported |
 
 *— indicates an unsupported authentication method.*
 
