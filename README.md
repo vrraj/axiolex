@@ -136,8 +136,9 @@ inbound side is controlled by `AXIOLEX_AUTH_MODE`:
 | `static` | Any interface | One shared bearer token | LAN demos, service-to-service |
 | `external` | Behind a declared trusted gateway | Delegated to the gateway | Enterprise deployment |
 
-The server **fails closed at startup**: `off` with a non-loopback bind, or
-`static` with a missing or weak `AXIOLEX_API_BEARER_TOKEN`, refuses to start.
+The server **fails closed at startup**: `off` with a non-loopback bind,
+`static` with a missing or weak `AXIOLEX_API_BEARER_TOKEN`, or `external`
+without a declared `AXIOLEX_EXTERNAL_AUTH_GATEWAY`, refuses to start.
 Exposing Axiolex on a network therefore requires choosing `static` or
 `external`.
 
@@ -883,7 +884,7 @@ Axiolex resolves and injects provider credentials server-side.
 * **Runtime injection:** provider credentials are injected only when needed for execution, including into stdio provider processes through environment variables where applicable.
 * **Redaction:** credentials are stripped from logs, REST payloads, and Redis metadata.
 
-### Provider Auth Types
+### Provider Authentication
 
 The following authentication methods are currently supported and applied based on provider transport:
 
@@ -894,18 +895,20 @@ The following authentication methods are currently supported and applied based o
 | **Basic Auth** | — | ✅ Username + token as env vars | — |
 | **None** | ✅ | ✅ | ✅ |
 
+*— indicates an unsupported authentication method.*
+
 The auth adapter layer is extensible — additional methods such as OAuth client credentials or AWS Signature v4 can be added without changing the discovery or execution contracts.
 
 ### Identity & Credential Model
 
-| Dimension | Current Phase | Future Phase |
+| Dimension | Current Implementation | Extension Options |
 | --- | --- | --- |
 | Provider credentials | Centralized service account per provider | Per-user credential mapping or delegated OAuth |
 | Client configuration | Axiolex endpoint plus shared token when static mode is enabled | Policy-specific client identity |
 | User authentication | Shared token or enterprise boundary | Individual identity and authorization |
 | Downstream audit identity | Shared service account | Individual user identity |
 
-The current model supports centrally governed enterprise service accounts. Per-user delegated identity and token exchange are future extensions.
+The current model supports centrally governed enterprise service accounts. Per-user delegated identity and token exchange are extension options.
 
 For provider authentication configuration and secret-store details, see the [Technical Architecture](docs/technical_architecture.md).
 
