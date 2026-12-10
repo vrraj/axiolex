@@ -1026,7 +1026,7 @@ For full Docker configuration, Redis deployment options, environment variables, 
 
 * [Setup & Usage Guide](docs/setup-usage.md)
 * [API Reference](docs/api-reference.md)
-* [Techncan you check if tical Architecture](docs/technical_architecture.md)
+* [Technical Architecture](docs/technical_architecture.md)
 * [Providers Guide](docs/mcp_providers.md)
 * [Search & Retrieval Guide](docs/search-help.md)
 * [MCP Client Setup](docs/mcp-clients.md) — [Claude](docs/claude-axiolex.md) · [Cursor](docs/cursor-axiolex.md) · [Codex](docs/codex-axiolex.md)
