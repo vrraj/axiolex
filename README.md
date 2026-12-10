@@ -152,7 +152,7 @@ In `static` mode the operator sets one shared token in `.env`
   `AXIOLEX_BEARER_TOKEN` in the client's `env` block; the gateway forwards it
   as an `Authorization: Bearer` header per request.
 - **REST API / Python SDK** — send `Authorization: Bearer <token>` directly,
-  or pass `bearer_token=` to `AxiolexClient`.
+  or pass `bearer_token=` to `Axiolex`.
 
 Sessions are held in memory with a configurable lifetime and are cleared on
 server restart; failed sign-ins are rate-limited per client. The token is
