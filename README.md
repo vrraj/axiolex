@@ -891,7 +891,7 @@ The following authentication methods are currently supported and applied based o
 | --- | --- | --- | --- |
 | **API Key** | ✅ Appends to URL query | ✅ Passed as env var | ✅ Appends to URL query |
 | **Bearer Token** | ✅ `Authorization: Bearer` header | ✅ Passed as env var | ✅ `Authorization: Bearer` header |
-| **Basic Auth** | ❌ | ✅ Username + token as env vars | ❌ |
+| **Basic Auth** | — | ✅ Username + token as env vars | — |
 | **None** | ✅ | ✅ | ✅ |
 
 The auth adapter layer is extensible — additional methods such as OAuth client credentials or AWS Signature v4 can be added without changing the discovery or execution contracts.

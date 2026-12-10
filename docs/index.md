@@ -372,7 +372,7 @@ Axiolex keeps downstream provider credentials server-side.
 |---|---:|---:|---:|
 | **API Key** | ✅ URL query | ✅ Environment variable | ✅ URL query |
 | **Bearer Token** | ✅ `Authorization: Bearer` | ✅ Environment variable | ✅ `Authorization: Bearer` |
-| **Basic Auth** | ❌ | ✅ Username + token via environment | ❌ |
+| **Basic Auth** | — | ✅ Username + token via environment | — |
 | **None** | ✅ | ✅ | ✅ |
 
 The provider-auth layer can add new authentication methods without changing Axiolex discovery or execution contracts.
