@@ -366,7 +366,7 @@ Axiolex keeps downstream provider credentials server-side.
 - **Runtime use** — credentials supplied only when needed for provider execution
 - **Redaction** — secrets excluded from logs, REST payloads, and Redis catalog metadata
 
-### Provider Auth Types
+### Provider Authentication
 
 | Auth Type | MCP HTTP | MCP stdio | A2A |
 |---|---:|---:|---:|
@@ -374,6 +374,8 @@ Axiolex keeps downstream provider credentials server-side.
 | **Bearer Token** | ✅ `Authorization: Bearer` | ✅ Environment variable | ✅ `Authorization: Bearer` |
 | **Basic Auth** | — | ✅ Username + token via environment | — |
 | **None** | ✅ | ✅ | ✅ |
+
+*— indicates an unsupported authentication method.*
 
 The provider-auth layer can add new authentication methods without changing Axiolex discovery or execution contracts.
 
@@ -387,8 +389,9 @@ Inbound client access is controlled by `AXIOLEX_AUTH_MODE`:
 | `static` | Any interface | One shared bearer token (`AXIOLEX_API_BEARER_TOKEN`) | LAN demos, service-to-service |
 | `external` | Behind a declared trusted gateway | Delegated to an identity-aware reverse proxy or API gateway (OAuth/OIDC, mTLS, API keys) | Enterprise deployment |
 
-The server **fails closed at startup**: `off` with a non-loopback bind, or
-`static` with a missing or weak token, refuses to start — exposing Axiolex on
+The server **fails closed at startup**: `off` with a non-loopback bind,
+`static` with a missing or weak token, or `external` without a declared
+`AXIOLEX_EXTERNAL_AUTH_GATEWAY`, refuses to start — exposing Axiolex on
 a network requires `static` or `external`.
 
 In `static` mode, browser operators sign in once at `/login` with the shared
@@ -405,7 +408,7 @@ full inbound-security model.
 
 ### Identity Model
 
-| Dimension | Current Phase | Future Extension |
+| Dimension | Current Implementation | Extension Options |
 |---|---|---|
 | Provider credentials | Centralized service account per provider | Per-user credential mapping or delegated OAuth |
 | Client configuration | Axiolex server connection only | Axiolex server connection only |
