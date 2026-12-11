@@ -5,7 +5,7 @@
 [![GitHub Release](https://img.shields.io/github/v/release/vrraj/axiolex?label=github%20release&color=orange&logo=github)](https://github.com/vrraj/axiolex/releases)
 ![CI Status](https://github.com/vrraj/axiolex/actions/workflows/ci.yml/badge.svg)
 
-> **Centralized tool discovery and execution gateway for AI clients, coding tools, enterprise applications, copilots, and agents.**
+> **Centralized, transport-agnostic registry for tools — host, discover, and execute MCP, A2A, REST, and local tools without protocol coupling.**
 
 Axiolex connects **MCP tools, A2A agent skills, REST APIs, and internal enterprise services** through a shared catalog and execution layer. **Claude Desktop, Cursor, Codex, Microsoft Copilot, enterprise applications, and custom agents** can access relevant capabilities without configuring every downstream provider, endpoint, or credential directly.
 
