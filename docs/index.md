@@ -8,7 +8,7 @@ title: "Axiolex: Centralized Tool Discovery & Execution"
 
 ## Centralized Tool Discovery & Execution
 
-Axiolex gives **AI clients, custom applications, and custom agents** a shared way to discover and execute relevant tools without configuring every downstream provider, endpoint, or credential directly.
+**Centralized, transport-agnostic registry for tools — host, discover, and execute MCP, A2A, REST, and local tools without protocol coupling.**
 
 - **AI Clients** — Claude Desktop, Cursor, Codex, and similar MCP clients connect to Axiolex for centralized tool discovery and execution.
 - **Custom Applications** — HR, Legal, IT Services, Supply Chain, and other applications can scope discovery to relevant namespaces and execute matching tools.
